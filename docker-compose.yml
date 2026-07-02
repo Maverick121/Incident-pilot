@@ -1,0 +1,18 @@
+services:
+  incident-commander:
+    build: .
+    ports:
+      - '8000:8000'
+    environment:
+      APP_NAME: Incident Commander Pilot
+      DATABASE_URL: sqlite:////data/incidents.db
+      COMMAND_MODE: slack
+      SLACK_MODE: mock
+      ZOOM_MODE: mock
+      RCA_MODE: mock
+      AUTO_RCA: 'false'
+      POSTMORTEM_ENABLED: 'true'
+    volumes:
+      - incident_data:/data
+volumes:
+  incident_data:

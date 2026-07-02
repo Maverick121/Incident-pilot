@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: incident-commander-config
+  namespace: incident-pilot
+data:
+  APP_NAME: "Incident Commander Pilot"
+  COMMAND_MODE: "slack"
+  DATABASE_URL: "sqlite:////tmp/incidents.db"
+  SLACK_MODE: "mock"
+  SLACK_DEFAULT_PRIVATE_CHANNEL: "false"
+  ZOOM_MODE: "mock"
+  AUTO_RCA: "false"
+  POSTMORTEM_ENABLED: "true"
+  RCA_MODE: "mock"
+  RCA_SERVICE_URL: ""

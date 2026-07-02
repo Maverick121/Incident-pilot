@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Incident Commander Pilot</h1>
+        <p>Slack triage -> Zoom room -> optional RCA -> postmortem</p>
+      </div>
+      <div class="status-pill">Local pilot</div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Start an incident</h2>
+        <form id="alert-form" class="stack">
+          <input name="alertname" placeholder="alertname" value="checkout-latency-high" required />
+          <input name="service" placeholder="service" value="checkout-api" required />
+          <input name="cluster" placeholder="cluster" value="k3d-incident-pilot" required />
+          <input name="severity" placeholder="severity" value="SEV-2" required />
+          <textarea name="summary" rows="4" placeholder="summary">P95 latency is above threshold and checkout retries are increasing.</textarea>
+          <button type="submit">Send Alertmanager Webhook</button>
+        </form>
+
+        <hr />
+
+        <h2>Slack command</h2>
+        <form id="slack-form" class="stack">
+          <select name="command">
+            <option>/triage</option>
+            <option>/rca</option>
+            <option>/resolve</option>
+            <option>/postmortem</option>
+          </select>
+          <input name="incident_id" placeholder="incident id (required except /triage)" />
+          <input name="user_name" placeholder="user name" value="Incident Commander" />
+          <input name="service" placeholder="service" value="checkout-api" />
+          <input name="cluster" placeholder="cluster" value="k3d-incident-pilot" />
+          <input name="severity" placeholder="severity" value="SEV-2" />
+          <textarea name="summary" rows="3" placeholder="summary or context"></textarea>
+          <textarea name="text" rows="3" placeholder="Slack message text"></textarea>
+          <button type="submit">Execute Slack workflow</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Incidents</h2>
+          <button id="refresh-btn" type="button">Refresh</button>
+        </div>
+        <div id="incident-list" class="list"></div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-head">
+          <h2>Incident detail</h2>
+          <div class="actions">
+            <button id="triage-btn" type="button">Triage</button>
+            <button id="rca-btn" type="button">RCA</button>
+            <button id="resolve-btn" type="button">Resolve</button>
+            <button id="postmortem-btn" type="button">Postmortem</button>
+            <button id="export-btn" type="button">Export markdown</button>
+          </div>
+        </div>
+        <div id="incident-detail" class="detail empty">Select an incident to view the workflow.</div>
+      </section>
+    </main>
+
+    <template id="incident-card-template">
+      <button class="incident-card" type="button">
+        <div class="card-title"></div>
+        <div class="card-meta"></div>
+      </button>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

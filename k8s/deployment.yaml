@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incident-commander
+  namespace: incident-pilot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: incident-commander
+  template:
+    metadata:
+      labels:
+        app: incident-commander
+    spec:
+      containers:
+        - name: app
+          image: incident-commander-pilot:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: incident-commander-config
+#            - secretRef:
+#                name: incident-commander-secretsa
+#          volumeMounts:
+#            - name: data
+#             mountPath: /data
+#      volumes:
+#        - name: data
+#          persistentVolumeClaim:
+ #           claimName: incident-commander-data
